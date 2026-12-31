@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rewind</title>
+  <meta name="description" content="Say what a voice agent got wrong, and your complaint becomes the test.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Rewind</h1>
+    <p>Say what the phone agent got wrong. Your complaint becomes the test it has to pass.</p>
+  </header>
+
+  <main>
+    <section class="call" aria-labelledby="call-title">
+      <div class="bar">
+        <h2 id="call-title">The call</h2>
+        <div class="tools">
+          <button id="sample" type="button">Sample call</button>
+          <button id="paste" type="button">Paste a call</button>
+          <button id="live" type="button">Call the agent</button>
+        </div>
+      </div>
+      <p id="call-note" class="note"></p>
+
+      <form id="paste-form" hidden>
+        <label for="transcript">Transcript, with each line starting “Agent:” or “Caller:”</label>
+        <textarea id="transcript" rows="8" placeholder="Agent: Hello, how can I help?&#10;Caller: I need to move my booking."></textarea>
+        <button type="submit" class="main">Use this call</button>
+      </form>
+
+      <ol id="tape"></ol>
+
+      <form id="say-form" hidden>
+        <label for="say">You are the caller</label>
+        <div class="row">
+          <input id="say" autocomplete="off" placeholder="Type, or use Speak">
+          <button type="submit">Send</button>
+          <button id="speak" type="button">Speak</button>
+        </div>
+        <div class="row">
+          <button id="interrupt" type="button" hidden>Interrupt</button>
+          <button id="hang-up" type="button">Hang up</button>
+        </div>
+      </form>
+
+      <button id="find" type="button">Find the problem for me</button>
+
+      <details id="prompt-box">
+        <summary>Agent prompt</summary>
+        <label for="prompt">The instructions this agent was using</label>
+        <textarea id="prompt" rows="9"></textarea>
+      </details>
+    </section>
+
+    <section class="bench" aria-labelledby="bench-title">
+      <h2 id="bench-title">The fix</h2>
+      <p id="empty">Tap the agent reply that went wrong.</p>
+
+      <form id="complaint-form" hidden>
+        <blockquote id="bad-reply"></blockquote>
+        <label for="complaint">What was wrong with that?</label>
+        <textarea id="complaint" rows="3" placeholder="She said not this Tuesday. It booked this Tuesday."></textarea>
+        <div class="row">
+          <button id="dictate" type="button">Say it</button>
+          <label class="inline" for="language">in</label>
+          <select id="language">
+            <option value="en-IN">English</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="ta-IN">Tamil</option>
+          </select>
+        </div>
+        <label for="must-say">Is there one right answer? The reply must contain:</label>
+        <input id="must-say" autocomplete="off" placeholder="Optional. For example: 13, thirteenth">
+        <button type="submit" class="main">Turn this into a test</button>
+      </form>
+
+      <form id="test-form" hidden>
+        <label for="rule">The test: a good reply here must</label>
+        <textarea id="rule" rows="2"></textarea>
+        <p id="proof" class="proof"></p>
+        <label for="new-prompt">New agent prompt</label>
+        <textarea id="new-prompt" rows="9"></textarea>
+        <button type="submit" class="main">Rewind and replay</button>
+      </form>
+
+      <div id="results" hidden>
+        <p id="verdict" class="verdict" role="status"></p>
+        <div class="branches">
+          <section><h3>Old prompt <span id="old-count"></span></h3><ul id="old-runs"></ul></section>
+          <section><h3>New prompt <span id="new-count"></span></h3><ul id="new-runs"></ul></section>
+        </div>
+        <p class="note">Disagree with a mark? Tap it to change it.</p>
+        <button id="keep" type="button" class="main">Keep this test and use the new prompt</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="shelf" aria-labelledby="shelf-title">
+    <div class="bar">
+      <h2 id="shelf-title">Kept tests</h2>
+      <div class="tools">
+        <button id="run-all" type="button">Run all on the current prompt</button>
+        <button id="export" type="button">Download</button>
+      </div>
+    </div>
+    <ul id="tests"></ul>
+  </section>
+
+  <footer>
+    <p>Calls are sent to the AI model that runs this page. Speaking uses your browser’s speech service, which may send audio to its maker. Do not paste real customer details into a public copy.</p>
+  </footer>
+
+  <p id="message" role="alert" hidden></p>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

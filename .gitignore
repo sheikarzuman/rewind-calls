@@ -1,0 +1,6 @@
+.vercel
+node_modules
+.env*
+NOTE-to-write.md
+WALKTHROUGH.md
+.claude

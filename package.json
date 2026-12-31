@@ -1,0 +1,13 @@
+{
+  "name": "rewind",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Say what a voice agent got wrong, and your complaint becomes the test.",
+  "scripts": {
+    "start": "node local.js",
+    "test": "node --test test/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage test/*.test.js",
+    "check": "node check.js"
+  }
+}
