@@ -1,8 +1,8 @@
-# Rewind
+# Rewind (built for Comsync)
 
 Say what a phone agent got wrong, out loud. Your complaint becomes the test it has to pass.
 
-**Why not Option 1 or 2:** they ask for one more agent. This is for the person who has to find out why an agent failed, and make sure it does not fail that way again.
+Made for Comsync's Forward Deployed Engineering Intern task.
 
 ## Who it is for
 
